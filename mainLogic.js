@@ -39,7 +39,7 @@ function createNewPostClicked() {
       modalInstance.hide();
       showAlert("New Post Has Been Created", "success");
       getPosts();
-      window.location.reload();
+      getPostsProfile();
     })
     .catch((error) => {
       const message = error.response.data.message;
@@ -52,8 +52,6 @@ function createNewPostClicked() {
 
 function editPostBtnClicked(postObject) {
   let post = JSON.parse(decodeURIComponent(postObject));
-  console.log(post);
-
   document.getElementById("post-modal-submit-btn").innerHTML = "Update";
   document.getElementById("post-id-input").value = post.id;
   document.getElementById("post-modal-title").innerHTML = "Edit Post";
@@ -64,6 +62,7 @@ function editPostBtnClicked(postObject) {
     {}
   );
   postModal.toggle();
+  getPostsProfile();
 }
 
 function deletePostBtnClicked(postObject) {
@@ -96,7 +95,7 @@ function confirmPostDelete() {
       modalInstance.hide();
       showAlert("The Post Has Been Deleted Successfully", "success");
       getPosts();
-      window.location.reload();
+      getPostsProfile();
     })
     .catch((error) => {
       const message = error.response.data.message;

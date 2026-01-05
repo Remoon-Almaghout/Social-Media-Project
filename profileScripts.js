@@ -1,6 +1,6 @@
 setupUI();
 getUser();
-getPosts();
+getPostsProfile();
 
 function getCurrentUserId() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -25,7 +25,7 @@ function getUser() {
   });
 }
 
-function getPosts() {
+function getPostsProfile() {
   const id = getCurrentUserId();
   toggleLoader(true);
   axios
